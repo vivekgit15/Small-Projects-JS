@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body
+    style="
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 0;
+    "
+  >
+    <button onclick="changer()">Click me</button>
+    <h2 id="hexcode"></h2>
+    <button onclick="copy()">Copy Code</button>
+
+    <input type="text" id="input" oninput="live()" />
+
+    <h2
+      id="preview"
+      style="
+        width: 100px;
+        height: 100px;
+        background-color: #000;
+        color: aliceblue;
+        overflow: auto;
+      "
+    ></h2>
+
+    <p id="count">0 characters</p>
+
+    <h2 id="keyname"></h2>
+    <h2 id="keycode"></h2>
+    <h2 id="result"></h2>
+    <!-- <h2 id="time"></h2>
+    <br>
+    <button id="reset" onclick="resetScore()">Reset</button> -->
+
+
+         <h2 id="score">Score : 0</h2>
+<h2 id="time">Time: 30</h2>
+<button onclick="startGame()">Start</button>
+<button onclick="resetScore()">Reset</button>
+
+    <!-- <script>
+        // function changer(){
+        //    document.body.style.backgroundColor = "red"
+        // }
+
+        function changer(){
+            let randomColor = '#' + Math.floor(Math.random()*16777215).toString(16).padStart(6,"0");
+
+            document.body.style.backgroundColor =  randomColor;
+
+            console.log(randomColor);
+
+          let code =   document.getElementById('hexcode').innerText = randomColor;
+
+           
+            
+        }
+
+
+      function copy(){
+        let code =   document.getElementById('hexcode').innerText
+        navigator.clipboard.writeText(code);
+      }
+        
+    </script> -->
+
+    <script>
+      //           let currentColor = "";
+
+      // function changer() {
+      //     currentColor = "#" + Math.floor(Math.random() * 16777215).toString(16).padStart(6, "0");
+
+      //     document.body.style.backgroundColor = currentColor;
+      //     document.getElementById("hexcode").innerText = currentColor;
+
+      //     console.log(currentColor);
+      // }
+
+      // function copy() {
+      //     if (!currentColor) return;
+
+      //     navigator.clipboard.writeText(currentColor)
+      //         .then(() => {
+      //             const btn = document.querySelector("button[onclick='copy()']");
+      //             const originalText = btn.innerText;
+
+      //             btn.innerText = "Copied!";
+      //             setTimeout(() => {
+      //                 btn.innerText = originalText;
+      //             }, 2000);
+      //         })
+      //         .catch(err => console.error("Copy failed:", err));
+      // }
+
+      //   // Live Preview
+
+      //   function live(){
+
+      //  let text = document.querySelector('#input').value;
+      //  document.getElementById('preview').innerText = text;
+      //  let count = document.getElementById('count').innerText = text.length;
+      //  console.log(count);
+
+      // //  if(count.length > 50){                 // this not work because count gives number so we can't use .length on it
+
+      // if(text.length > 50){                          // it works because text is a string
+      //   document.getElementById('count').innerText = "Too long";
+      //  }
+
+      //   }
+
+      // Keyboard Events
+
+      let score = 0;
+      let timer;
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key >= "A" && e.key <= "Z") {
+          score++;
+          result.innerText = "SCORE" + score;
+          result.innerText = "Uppercase";
+        } else {
+          result.innerText = "Not Uppercase";
+        }
+        console.log((document.getElementById("keyname").innerText = e.key));
+        console.log((document.getElementById("keycode").innerText = e.keyCode));
+      });
+
+      // let timeLeft = 30;
+
+      // timer = setInterval(() => {
+      //   timeLeft--;
+      //   document.getElementById("time").innerText = "Time left: " + timeLeft;
+
+      //   if (timeLeft === 0) {
+      //     clearInterval(timer); // ⛔ stop the countdown
+      //     alert("Time's up! Final score: " + score);
+      //   }
+      // }, 1000); // run every 1 second
+
+      
+
+      // function resetScore(){
+      //       score = 0;
+      //       document.getElementById("score").innerText = "Score : 0";
+      //       clearInterval(timer);
+      // }
+
+
+
+  function startGame() {
+    let timeLeft = 30;
+    document.getElementById("time").innerText = "Time: " + timeLeft;
+
+    timer = setInterval(() => {
+      timeLeft--;
+      document.getElementById("time").innerText = "Time: " + timeLeft;
+
+      if (timeLeft === 0) {
+        clearInterval(timer);
+        alert("Time's up! Score: " + score);
+      }
+    }, 1000);
+  }
+
+  function resetScore() {
+    score = 0;
+    document.getElementById("score").innerText = "Score : 0";
+    document.getElementById("time").innerText = "Time: 30";
+    clearInterval(timer); // ✅ works if timer is global and active
+  }
+
+</script>
+
+    
+  </body>
+</html>

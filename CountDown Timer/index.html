@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Countdown Timer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="container">
+        <div id="title">
+            We Are Coming Soon ?
+        </div>
+
+        <div id="date-time">
+            22 June 2025 10:20 PM
+        </div>
+
+        <div class="timer">
+            <div class="day">00</div>
+            <div class="hour">00</div>
+            <div class="minute">00</div>
+            <div class="second">00</div>
+        </div>
+
+        <button class="set-time">Set Time</button>
+    </div>
+
+    <div id="pop-up" style="display: none;">
+         <div class="close-btn">✖</div>
+        <div class="event-details">
+            Enter Event Details
+        </div>
+        <div class="details-input">
+            <form>
+                <input type="text" placeholder="Event Name" required id="event-name">
+                <input type="datetime-local" id="event-time" required>
+            </form>
+        </div>
+        <button class="start-timer">Start</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
